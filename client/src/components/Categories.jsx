@@ -9,28 +9,28 @@ const Categories = () => {
       id: 1,
       name: "Human Hair Wigs",
       image:
-        "https://images.unsplash.com/photo-1596464716127-f2a82984de30?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1754327544411-c139d3bb5d80?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGh1bWFuJTIwaGFpciUyMHdpZ3N8ZW58MHx8MHx8fDA%3D",
       count: "24 Products",
     },
     {
       id: 2,
       name: "Hair Care",
       image:
-        "https://images.unsplash.com/photo-1595341888016-a392ef81b7de?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1751313227607-b73d714068a4?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8aHVtYW4lMjBoYWlyJTIwcHJvZHVjdHN8ZW58MHx8MHx8fDA%3D",
       count: "18 Products",
     },
     {
       id: 3,
       name: "Accessories",
       image:
-        "https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+        "https://media.istockphoto.com/id/1466376977/photo/various-hairdresser-tools-flat-lay-on-pink-background-top-view.webp?a=1&b=1&s=612x612&w=0&k=20&c=6MG09bI_ASppa55pgbkp8kTCnP4RHYKX0M3rkAP4bPE=",
       count: "12 Products",
     },
     {
       id: 4,
       name: "Bundles",
       image:
-        "https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSacRq65b6Ha8zw14ai-QsrMoIN8YMmxLqDFJRVbhVJ1N1N0qkb7yWCa8z1S-iybYrIlthlAc3mqqEFgOFQX0l49f8-vN0Re_OcO8vKHP-ij5Lg9lXdZiYXhuTsbS6pHny87kF0IMU&usqp=CAc",
       count: "16 Products",
     },
   ];

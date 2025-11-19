@@ -42,7 +42,7 @@ const FloatingHelp = () => {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={`w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 ${
-          isOpen ? "bg-[#0E0E0E] rotate-45" : "bg-[#D8B15B]"
+          isOpen ? "bg-[#0E0E0E] rotate-90" : "bg-[#D8B15B]"
         }`}
       >
         {isOpen ? (
@@ -64,10 +64,10 @@ const FloatingHelp = () => {
           <a
             key={index}
             href={option.href}
-            className="flex items-center gap-3 bg-white rounded-full shadow-2xl px-4 py-3 hover:shadow-xl transition-all duration-300 hover:scale-105 group"
+            className="flex items-center gap-3 bg-white rounded-2xl shadow-2xl px-8 py-3 hover:shadow-xl transition-all duration-300 hover:scale-105 group"
           >
             <div
-              className={`w-10 h-10 rounded-full flex items-center justify-center ${option.color}`}
+              className={`w-10 h-10 rounded-full px-4 flex items-center justify-center ${option.color}`}
             >
               <div className="text-white">{option.icon}</div>
             </div>
@@ -75,7 +75,9 @@ const FloatingHelp = () => {
               <div className="font-semibold text-sm text-[#0E0E0E] group-hover:text-[#D8B15B] transition-colors">
                 {option.label}
               </div>
-              <div className="text-xs text-gray-500">{option.description}</div>
+              <div className="text-xs px-4 text-gray-500 whitespace-nowrap">
+                {option.description}
+              </div>
             </div>
           </a>
         ))}

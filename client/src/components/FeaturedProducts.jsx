@@ -11,7 +11,7 @@ const FeaturedProducts = () => {
       price: "$249.99",
       originalPrice: "$299.99",
       image:
-        "https://images.unsplash.com/photo-1599669454699-248893623440?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+        "https://media.istockphoto.com/id/1355243184/photo/studio-shot-of-an-unrecognizable-young-woman-standing-with-her-back-facing-the-camera-to-show.webp?a=1&b=1&s=612x612&w=0&k=20&c=2SLK7Ti_P7-4yArq6rZC1y3JNPzD3k2zuW_5xV93zV4=",
       rating: 4.9,
       reviews: 127,
       isNew: true,
@@ -23,7 +23,7 @@ const FeaturedProducts = () => {
       price: "$279.99",
       originalPrice: "$329.99",
       image:
-        "https://images.unsplash.com/photo-1559622214-f8a9850965bb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1664099160144-f6991681878d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y3VybHklMjBnb2RkZXNzJTIwd2lnfGVufDB8fDB8fHww",
       rating: 4.8,
       reviews: 89,
       isNew: true,
@@ -34,7 +34,7 @@ const FeaturedProducts = () => {
       name: "Deep Wave Human Hair",
       price: "$229.99",
       image:
-        "https://images.unsplash.com/photo-1588248242338-84b8d9318afc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+        "https://media.istockphoto.com/id/1977598496/photo/long-hair-dyeing-in-air-touch-or-shatush-technique-wavy-hairstyle.webp?a=1&b=1&s=612x612&w=0&k=20&c=rkLbuPLfGFJtrkVIYkTsvD3aJCBuw21jl9ZcfzjtptI=",
       rating: 4.7,
       reviews: 203,
       colors: ["#000000", "#2F1B0C", "#5D4037", "#8D6E63"],
@@ -45,7 +45,7 @@ const FeaturedProducts = () => {
       price: "$199.99",
       originalPrice: "$249.99",
       image:
-        "https://images.unsplash.com/photo-1558769132-cb25c5d1bd5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+        "https://media.istockphoto.com/id/1071959904/photo/deep-wave-curly-black-human-hair-weaves-extensions-bundle.webp?a=1&b=1&s=612x612&w=0&k=20&c=p6XbE0a9Dz5UJqRt5VkTEBMkMab1mVN7nJbmxTwGRBk=",
       rating: 4.9,
       reviews: 156,
       colors: ["#000000", "#3E2723", "#5D4037", "#795548"],

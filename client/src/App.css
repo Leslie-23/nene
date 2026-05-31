@@ -1,1 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Bebas+Neue&display=swap");
 @import "tailwindcss";
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #d8b15b #f6f0ea;
+}
+
+body {
+  font-family: "Barlow", system-ui, sans-serif;
+  color: #0e0e0e;
+}
+
+h1,
+h2,
+.display-font {
+  font-family: "Bebas Neue", "Barlow", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f6f0ea;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8b15b;
+  border-radius: 999px;
+}
+
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+  }
+}

@@ -1,7 +1,10 @@
 // components/BrandShowcase.jsx - New component for brand story
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Crown, Sparkles, Heart } from "lucide-react";
+import { storeImages } from "../utils/images";
+import CatalogImage from "./CatalogImage";
 
 const BrandShowcase = () => {
   return (
@@ -16,12 +19,13 @@ const BrandShowcase = () => {
             viewport={{ once: true }}
             className="relative"
           >
-            <img
-              src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-              alt="NeneCollectionz Brand"
-              className="rounded-2xl shadow-2xl"
+            <CatalogImage
+              src={storeImages.catalogAccessories}
+              position="100% 100%"
+              alt="Hair styling studio and premium wig care"
+              className="rounded-xl shadow-2xl w-full aspect-[4/3]"
             />
-            <div className="absolute -bottom-6 -right-6 bg-[#D8B15B] text-white p-6 rounded-2xl shadow-2xl">
+            <div className="absolute -bottom-6 -right-6 bg-[#D8B15B] text-white p-6 rounded-xl shadow-2xl">
               <Crown size={40} />
             </div>
           </motion.div>
@@ -82,9 +86,12 @@ const BrandShowcase = () => {
               </div>
             </div>
 
-            <button className="bg-[#0E0E0E] hover:bg-[#D8B15B] text-white px-8 py-4 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+            <Link
+              to="/about"
+              className="inline-flex bg-[#0E0E0E] hover:bg-[#D8B15B] text-white px-8 py-4 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
+            >
               Our Story
-            </button>
+            </Link>
           </motion.div>
         </div>
       </div>

@@ -5,11 +5,11 @@ import { Send, Shield, Truck, Headphones } from "lucide-react";
 
 const Newsletter = () => {
   const [email, setEmail] = useState("");
+  const [status, setStatus] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Handle newsletter subscription
-    console.log("Subscribed with:", email);
+    setStatus(`Thanks. ${email} is on the list.`);
     setEmail("");
   };
 
@@ -17,7 +17,7 @@ const Newsletter = () => {
     {
       icon: <Truck size={24} />,
       title: "Free Shipping",
-      description: "On orders over $150",
+      description: "On orders over GH₵1,500",
     },
     {
       icon: <Shield size={24} />,
@@ -67,6 +67,7 @@ const Newsletter = () => {
                 Subscribe
               </button>
             </form>
+            {status && <p className="text-[#D8B15B] text-sm mt-3">{status}</p>}
           </motion.div>
 
           {/* Features */}

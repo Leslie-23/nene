@@ -1,29 +1,31 @@
 // components/ProductCard.jsx
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Star, Heart, Eye, ShoppingBag, Zap } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Heart, ShoppingBag } from "lucide-react";
+import { useCart } from "../context/useCart";
+import CatalogImage from "./CatalogImage";
 
 const ProductCard = ({
   product,
   viewMode = "grid",
-  onQuickView,
   onAddToCart,
   onAddToWishlist,
 }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [selectedColor, setSelectedColor] = useState(0);
+  const { addItem } = useCart();
 
   // Default product structure
   const {
-    id,
     name,
     price,
     originalPrice,
     image,
+    imagePosition = "full",
     rating,
     reviews,
-    category,
     isNew = false,
     isBestseller = false,
     isOnSale = false,
@@ -31,14 +33,11 @@ const ProductCard = ({
     badge,
     stock = 10,
   } = product;
-
-  const handleQuickView = () => {
-    if (onQuickView) {
-      onQuickView(product);
-    }
-  };
+  const productPath = `/product/${product.id}`;
 
   const handleAddToCart = () => {
+    addItem(product, { color: colors[selectedColor] });
+
     if (onAddToCart) {
       onAddToCart(product);
     }
@@ -51,16 +50,6 @@ const ProductCard = ({
     }
   };
 
-  // Calculate discount percentage
-  const discountPercentage = originalPrice
-    ? Math.round(
-        ((parseFloat(originalPrice.replace("$", "")) -
-          parseFloat(price.replace("$", ""))) /
-          parseFloat(originalPrice.replace("$", ""))) *
-          100
-      )
-    : 0;
-
   // Grid View Layout
   if (viewMode === "grid") {
     return (
@@ -69,33 +58,36 @@ const ProductCard = ({
         animate={{ opacity: 1, y: 0 }}
         whileHover={{ y: -5 }}
         transition={{ duration: 0.3 }}
-        className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden relative"
+        className="group bg-white rounded-xl border border-black/5 shadow-sm hover:shadow-xl transition-all duration-500 overflow-hidden relative"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
         {/* Image Container */}
         <div className="relative overflow-hidden">
-          <img
-            src={image}
-            alt={name}
-            className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500"
-          />
+          <Link to={productPath}>
+            <CatalogImage
+              src={image}
+              position={imagePosition}
+              alt={name}
+              className="w-full h-80 group-hover:scale-105 transition-transform duration-500"
+            />
+          </Link>
 
           {/* Badges */}
           <div className="absolute top-4 left-4 flex flex-col gap-2">
-            {isNew && (
-              <span className="bg-[#E7A8C8] text-white px-3 py-1 rounded-full text-xs font-semibold">
-                New
-              </span>
-            )}
             {isBestseller && (
-              <span className="bg-[#D8B15B] text-white px-3 py-1 rounded-full text-xs font-semibold">
-                Bestseller
+              <span className="bg-[#0E0E0E] text-white px-3 py-1 rounded-full text-xs font-semibold">
+                Top Wig
               </span>
             )}
             {isOnSale && originalPrice && (
               <span className="bg-[#3BB273] text-white px-3 py-1 rounded-full text-xs font-semibold">
-                -{discountPercentage}%
+                Sale
+              </span>
+            )}
+            {isNew && !isBestseller && (
+              <span className="bg-[#E7A8C8] text-white px-3 py-1 rounded-full text-xs font-semibold">
+                New
               </span>
             )}
             {badge && (
@@ -141,12 +133,6 @@ const ProductCard = ({
               <Heart size={18} fill={isWishlisted ? "currentColor" : "none"} />
             </button>
 
-            <button
-              onClick={handleQuickView}
-              className="w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors"
-            >
-              <Eye size={18} />
-            </button>
           </div>
 
           {/* Color Options */}
@@ -193,35 +179,17 @@ const ProductCard = ({
         </div>
 
         {/* Product Info */}
-        <div className="p-6">
-          {/* Category */}
-          {category && (
-            <p className="text-sm text-gray-500 mb-2 uppercase tracking-wide">
-              {category}
-            </p>
-          )}
-
+        <div className="p-5">
           {/* Name */}
-          <h3 className="font-semibold text-lg mb-2 text-[#0E0E0E] group-hover:text-[#D8B15B] transition-colors line-clamp-2">
+          <Link
+            to={productPath}
+            className="block font-semibold text-lg mb-2 text-[#0E0E0E] group-hover:text-[#D8B15B] transition-colors line-clamp-2"
+          >
             {name}
-          </h3>
+          </Link>
 
-          {/* Rating */}
-          <div className="flex items-center gap-2 mb-3">
-            <div className="flex items-center">
-              {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  size={16}
-                  className={`${
-                    i < Math.floor(rating)
-                      ? "text-[#D8B15B] fill-current"
-                      : "text-gray-300"
-                  }`}
-                />
-              ))}
-            </div>
-            <span className="text-sm text-gray-600">({reviews})</span>
+          <div className="text-sm text-gray-500 mb-3">
+            {rating} rating · {reviews} reviews
           </div>
 
           {/* Price */}
@@ -234,15 +202,6 @@ const ProductCard = ({
             )}
           </div>
 
-          {/* Quick Features */}
-          <div className="flex items-center gap-4 text-sm text-gray-600">
-            <div className="flex items-center gap-1">
-              <Zap size={14} />
-              <span>Premium Quality</span>
-            </div>
-            <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
-            <span>100% Human Hair</span>
-          </div>
         </div>
       </motion.div>
     );
@@ -254,18 +213,21 @@ const ProductCard = ({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="group bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-500 overflow-hidden relative"
+      className="group bg-white rounded-xl border border-black/5 shadow-sm hover:shadow-xl transition-all duration-500 overflow-hidden relative"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       <div className="flex flex-col md:flex-row">
         {/* Image Container */}
         <div className="md:w-1/3 relative">
-          <img
-            src={image}
-            alt={name}
-            className="w-full h-64 md:h-full object-cover"
-          />
+          <Link to={productPath}>
+            <CatalogImage
+              src={image}
+              position={imagePosition}
+              alt={name}
+              className="w-full h-64 md:h-full"
+            />
+          </Link>
 
           {/* Badges */}
           <div className="absolute top-4 left-4 flex flex-col gap-2">
@@ -281,7 +243,7 @@ const ProductCard = ({
             )}
             {isOnSale && originalPrice && (
               <span className="bg-[#3BB273] text-white px-3 py-1 rounded-full text-xs font-semibold">
-                -{discountPercentage}%
+                Sale
               </span>
             )}
           </div>
@@ -310,63 +272,16 @@ const ProductCard = ({
           <div className="flex flex-col h-full">
             {/* Header */}
             <div className="flex-1">
-              {/* Category */}
-              {category && (
-                <p className="text-sm text-gray-500 mb-2 uppercase tracking-wide">
-                  {category}
-                </p>
-              )}
-
               {/* Name */}
-              <h3 className="text-xl font-semibold mb-3 text-[#0E0E0E] group-hover:text-[#D8B15B] transition-colors">
+              <Link
+                to={productPath}
+                className="block text-xl font-semibold mb-3 text-[#0E0E0E] group-hover:text-[#D8B15B] transition-colors"
+              >
                 {name}
-              </h3>
+              </Link>
 
-              {/* Rating */}
-              <div className="flex items-center gap-2 mb-4">
-                <div className="flex items-center">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      size={16}
-                      className={`${
-                        i < Math.floor(rating)
-                          ? "text-[#D8B15B] fill-current"
-                          : "text-gray-300"
-                      }`}
-                    />
-                  ))}
-                </div>
-                <span className="text-sm text-gray-600">
-                  ({reviews} reviews)
-                </span>
-              </div>
-
-              {/* Description (truncated) */}
-              <p className="text-gray-600 mb-4 line-clamp-2">
-                Premium quality human hair that blends seamlessly with your
-                natural hair. Perfect for various styling options and
-                long-lasting durability.
-              </p>
-
-              {/* Features */}
-              <div className="grid grid-cols-2 gap-2 mb-4">
-                <div className="flex items-center gap-2 text-sm text-gray-600">
-                  <div className="w-2 h-2 bg-[#D8B15B] rounded-full"></div>
-                  <span>100% Human Hair</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm text-gray-600">
-                  <div className="w-2 h-2 bg-[#D8B15B] rounded-full"></div>
-                  <span>Tangle Free</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm text-gray-600">
-                  <div className="w-2 h-2 bg-[#D8B15B] rounded-full"></div>
-                  <span>Double Wefted</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm text-gray-600">
-                  <div className="w-2 h-2 bg-[#D8B15B] rounded-full"></div>
-                  <span>Can be Colored</span>
-                </div>
+              <div className="text-sm text-gray-500 mb-4">
+                {rating} rating · {reviews} reviews
               </div>
 
               {/* Color Options */}
@@ -410,14 +325,6 @@ const ProductCard = ({
               {/* Actions */}
               <div className="flex items-center gap-3">
                 <button
-                  onClick={handleQuickView}
-                  className="flex items-center gap-2 text-gray-600 hover:text-[#D8B15B] transition-colors"
-                >
-                  <Eye size={18} />
-                  <span className="text-sm font-semibold">Quick View</span>
-                </button>
-
-                <button
                   onClick={handleAddToCart}
                   disabled={stock === 0}
                   className={`flex items-center gap-2 bg-[#0E0E0E] text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200 ${
@@ -438,12 +345,11 @@ const ProductCard = ({
   );
 };
 
-// Default props for the component
 ProductCard.defaultProps = {
   product: {
     id: 1,
     name: "Product Name",
-    price: "$0.00",
+    price: "GH₵0",
     image: "",
     rating: 5,
     reviews: 0,
@@ -455,7 +361,6 @@ ProductCard.defaultProps = {
     stock: 10,
   },
   viewMode: "grid",
-  onQuickView: () => {},
   onAddToCart: () => {},
   onAddToWishlist: () => {},
 };

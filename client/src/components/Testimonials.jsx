@@ -9,8 +9,6 @@ const Testimonials = () => {
       id: 1,
       name: "Sarah Johnson",
       role: "Beauty Influencer",
-      image:
-        "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
       rating: 5,
       text: "The quality of NeneCollectionz hair is unmatched. My viewers constantly ask where I get my wigs from!",
       verified: true,
@@ -19,8 +17,6 @@ const Testimonials = () => {
       id: 2,
       name: "Michelle Williams",
       role: "Salon Owner",
-      image:
-        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
       rating: 5,
       text: "As a professional stylist, I trust NeneCollectionz for all my clients. The hair lasts and looks amazing.",
       verified: true,
@@ -29,8 +25,6 @@ const Testimonials = () => {
       id: 3,
       name: "Jessica Parker",
       role: "Regular Customer",
-      image:
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
       rating: 5,
       text: "I've tried many brands, but NeneCollectionz delivers consistent quality. Worth every penny!",
       verified: true,
@@ -91,11 +85,12 @@ const Testimonials = () => {
 
               {/* Client Info */}
               <div className="flex items-center gap-4">
-                <img
-                  src={testimonial.image}
-                  alt={testimonial.name}
-                  className="w-12 h-12 rounded-full object-cover"
-                />
+                <div className="w-12 h-12 rounded-full bg-[#0E0E0E] text-white flex items-center justify-center font-bold">
+                  {testimonial.name
+                    .split(" ")
+                    .map((part) => part[0])
+                    .join("")}
+                </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h4 className="font-semibold text-[#0E0E0E]">

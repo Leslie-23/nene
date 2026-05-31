@@ -1,7 +1,9 @@
 // pages/Contact.jsx - Contact page with form
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Send, Instagram, Facebook, Youtube } from "lucide-react";
+import { storeImages } from "../utils/images";
+import CatalogImage from "../components/CatalogImage";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -10,11 +12,12 @@ const Contact = () => {
     subject: "",
     message: "",
   });
+  const [status, setStatus] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Handle form submission
-    console.log("Form submitted:", formData);
+    setStatus("Message received. We will reply within 24 hours.");
+    setFormData({ name: "", email: "", subject: "", message: "" });
   };
 
   const handleChange = (e) => {
@@ -116,17 +119,22 @@ const Contact = () => {
                   Follow Us
                 </h3>
                 <div className="flex gap-4">
-                  {["Instagram", "Facebook", "Twitter", "YouTube"].map(
-                    (platform) => (
-                      <a
-                        key={platform}
-                        href="#"
-                        className="w-10 h-10 bg-[#F6F0EA] rounded-full flex items-center justify-center text-[#0E0E0E] hover:bg-[#D8B15B] hover:text-white transition-colors"
-                      >
-                        {platform[0]}
-                      </a>
-                    )
-                  )}
+                  {[
+                    { label: "Instagram", href: "https://instagram.com", icon: Instagram },
+                    { label: "Facebook", href: "https://facebook.com", icon: Facebook },
+                    { label: "YouTube", href: "https://youtube.com", icon: Youtube },
+                  ].map(({ label, href, icon: Icon }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={label}
+                      className="w-10 h-10 bg-[#F6F0EA] rounded-full flex items-center justify-center text-[#0E0E0E] hover:bg-[#D8B15B] hover:text-white transition-colors"
+                    >
+                      {React.createElement(Icon, { size: 18 })}
+                    </a>
+                  ))}
                 </div>
               </div>
             </motion.div>
@@ -230,6 +238,7 @@ const Contact = () => {
                     <Send size={20} />
                     Send Message
                   </button>
+                  {status && <p className="text-[#3BB273] font-semibold">{status}</p>}
                 </form>
               </div>
             </motion.div>
@@ -256,12 +265,20 @@ const Contact = () => {
             </p>
           </motion.div>
 
-          {/* Map Placeholder */}
-          <div className="bg-gray-200 rounded-2xl h-96 flex items-center justify-center">
-            <div className="text-center">
-              <MapPin size={48} className="text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-600">Interactive Map Would Go Here</p>
-              <p className="text-sm text-gray-500 mt-2">Accra, Ghana</p>
+          <div className="relative rounded-xl h-96 overflow-hidden shadow-xl">
+            <CatalogImage
+              src={storeImages.catalogAccessories}
+              position="100% 100%"
+              alt="NeneCollectionz Accra showroom"
+              className="w-full h-full"
+            />
+            <div className="absolute inset-0 bg-black/40"></div>
+            <div className="absolute inset-0 flex items-center justify-center text-center text-white">
+              <div>
+                <MapPin size={48} className="mx-auto mb-4 text-[#D8B15B]" />
+                <p className="text-2xl font-bold">Accra Showroom</p>
+                <p className="text-sm mt-2">Book a wig fitting or product consultation.</p>
+              </div>
             </div>
           </div>
         </div>

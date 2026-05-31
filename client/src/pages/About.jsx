@@ -2,6 +2,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Crown, Heart, Users, Target, Award, Globe } from "lucide-react";
+import { storeImages } from "../utils/images";
+import CatalogImage from "../components/CatalogImage";
 
 const About = () => {
   const values = [
@@ -92,10 +94,11 @@ const About = () => {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <img
-                src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-                alt="Our Mission"
-                className="rounded-2xl shadow-2xl"
+              <CatalogImage
+                src={storeImages.catalogAccessories}
+                position="100% 100%"
+                alt="Premium hair styling and wig consultation"
+                className="rounded-xl shadow-2xl w-full aspect-[4/3]"
               />
             </motion.div>
 

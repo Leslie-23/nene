@@ -1,5 +1,6 @@
 // components/Footer.jsx - Complete footer with links
 import React from "react";
+import { Link } from "react-router-dom";
 import {
   Facebook,
   Instagram,
@@ -17,28 +18,35 @@ const Footer = () => {
     {
       title: "Shop",
       links: [
-        "Human Hair Wigs",
-        "Hair Care",
-        "Accessories",
-        "Bundles",
-        "New Arrivals",
-        "Sale",
+        { label: "Human Hair Wigs", href: "/wigs" },
+        { label: "Hair Care", href: "/hair-care" },
+        { label: "Accessories", href: "/shop?category=accessories" },
+        { label: "Bundles", href: "/shop?category=bundles" },
+        { label: "New Arrivals", href: "/shop" },
+        { label: "Sale", href: "/shop" },
       ],
     },
     {
       title: "Support",
       links: [
-        "Contact Us",
-        "Shipping Info",
-        "Returns",
-        "Size Guide",
-        "Care Instructions",
-        "FAQ",
+        { label: "Contact Us", href: "/contact" },
+        { label: "Shipping Info", href: "/contact" },
+        { label: "Returns", href: "/contact" },
+        { label: "Size Guide", href: "/wigs" },
+        { label: "Care Instructions", href: "/hair-care" },
+        { label: "FAQ", href: "/contact" },
       ],
     },
     {
       title: "Company",
-      links: ["About Us", "Our Story", "Blog", "Careers", "Wholesale", "Press"],
+      links: [
+        { label: "About Us", href: "/about" },
+        { label: "Our Story", href: "/about" },
+        { label: "Blog", href: "/hair-care" },
+        { label: "Careers", href: "/contact" },
+        { label: "Wholesale", href: "/contact" },
+        { label: "Press", href: "/contact" },
+      ],
     },
   ];
 
@@ -99,14 +107,14 @@ const Footer = () => {
             <div key={index}>
               <h4 className="font-semibold text-lg mb-4">{section.title}</h4>
               <ul className="space-y-3">
-                {section.links.map((link, linkIndex) => (
-                  <li key={linkIndex}>
-                    <a
-                      href="#"
+                {section.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      to={link.href}
                       className="text-gray-400 hover:text-[#D8B15B] transition-colors"
                     >
-                      {link}
-                    </a>
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -123,15 +131,15 @@ const Footer = () => {
               © {currentYear} NeneCollectionz. All rights reserved.
             </p>
             <div className="flex gap-6 text-sm text-gray-400">
-              <a href="#" className="hover:text-[#D8B15B] transition-colors">
+              <Link to="/contact" className="hover:text-[#D8B15B] transition-colors">
                 Privacy Policy
-              </a>
-              <a href="#" className="hover:text-[#D8B15B] transition-colors">
+              </Link>
+              <Link to="/contact" className="hover:text-[#D8B15B] transition-colors">
                 Terms of Service
-              </a>
-              <a href="#" className="hover:text-[#D8B15B] transition-colors">
+              </Link>
+              <Link to="/contact" className="hover:text-[#D8B15B] transition-colors">
                 Cookie Policy
-              </a>
+              </Link>
             </div>
           </div>
         </div>
